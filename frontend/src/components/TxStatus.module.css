@@ -1,0 +1,53 @@
+.container {
+  margin-top: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.link {
+  font-size: 11px;
+  color: #6366f1;
+  text-decoration: underline;
+}
+
+.bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: #6366f1;
+  transition: width 0.3s ease;
+}
+
+.success {
+  background: #10b981;
+}
+
+.failed {
+  background: #ef4444;
+}
+
+.error {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #ef4444;
+}
