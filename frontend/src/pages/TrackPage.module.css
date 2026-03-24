@@ -1,53 +1,95 @@
 .container {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
-  padding-bottom: 60px;
-}
-
-.result {
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 30px;
-  animation: fadeIn 0.4s ease-out;
+  padding-bottom: 80px;
+  animation: fadeIn 0.5s ease-out;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+.result {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-glass);
+  padding: 40px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.result::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
+}
+
+.titleGroup {
+  display: flex;
+  flex-direction: column;
 }
 
 .productId {
-  font-family: monospace;
+  font-family: 'Courier New', Courier, monospace;
   font-size: 14px;
-  color: #6366f1;
-  margin: 0;
-  letter-spacing: 1px;
+  color: var(--primary);
+  margin: 0 0 8px 0;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .name {
-  font-size: 28px;
-  margin: 4px 0 0 0;
+  font-size: 36px;
+  margin: 0;
+  line-height: 1.2;
+  background: linear-gradient(to right, #ffffff, #a5b4fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .meta {
   display: flex;
-  gap: 30px;
-  margin-bottom: 40px;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.6);
+  gap: 40px;
+  margin-bottom: 50px;
+  font-size: 15px;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.02);
+  padding: 16px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-glass);
+}
+
+.meta p {
+  margin: 0;
+}
+
+.meta strong {
+  color: var(--text-main);
+  margin-right: 8px;
 }
 
 .address {
-  font-family: monospace;
-  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--primary-hover);
+  background: rgba(99, 102, 241, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
 }
 
 .section {
@@ -55,16 +97,27 @@
 }
 
 .section h3 {
-  font-size: 18px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 12px;
+  font-size: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-glass), transparent);
 }
 
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
+  margin-top: 50px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-glass);
 }
 
 .ownerLink {
@@ -72,27 +125,50 @@
 }
 
 .link {
-  color: #6366f1;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(99, 102, 241, 0.1);
+  transition: var(--transition);
 }
 
 .link:hover {
-  text-decoration: underline;
+  background: rgba(99, 102, 241, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--primary-glow);
 }
 
 .welcome {
   text-align: center;
-  padding: 80px 0;
-  color: rgba(255, 255, 255, 0.5);
+  padding: 100px 20px;
+  color: var(--text-muted);
+  background: var(--bg-glass);
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--border-glass);
 }
 
 .icon {
-  font-size: 64px;
-  margin-bottom: 20px;
+  font-size: 80px;
+  margin-bottom: 24px;
+  animation: float 6s ease-in-out infinite;
+  display: inline-block;
 }
 
 .welcome h2 {
-  color: white;
-  margin-bottom: 12px;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  font-size: 28px;
+}
+
+.welcome p {
+  font-size: 16px;
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
 }

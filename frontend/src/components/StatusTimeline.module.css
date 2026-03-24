@@ -2,95 +2,128 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 .empty {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-muted);
   padding: 40px 0;
   text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-glass);
 }
 
 .entry {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   position: relative;
+  animation: slideIn 0.5s ease-out backwards;
+}
+
+/* Stagger animation based on child index, simulated here with general delay */
+.entry:nth-child(1) { animation-delay: 0.1s; }
+.entry:nth-child(2) { animation-delay: 0.2s; }
+.entry:nth-child(3) { animation-delay: 0.3s; }
+.entry:nth-child(n+4) { animation-delay: 0.4s; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-15px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .indicator {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 20px;
+  width: 24px;
 }
 
 .dot {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  z-index: 1;
-  border: 2px solid #121212;
+  z-index: 2;
+  border: 3px solid var(--bg-surface);
+  background-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
 }
 
 .line {
   flex: 1;
   width: 2px;
-  background-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(to bottom, var(--primary), transparent);
   margin: 4px 0;
+  opacity: 0.3;
+}
+
+.entry:last-child .line {
+  display: none;
 }
 
 .content {
   flex: 1;
-  padding-bottom: 30px;
+  padding-bottom: 40px;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .status {
   font-weight: 700;
   font-size: 16px;
+  color: var(--text-main);
 }
 
 .time {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 12px;
 }
 
 .actor {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: monospace;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  margin-top: 8px;
+  display: inline-block;
+  border: 1px solid var(--border-glass);
+}
+
+.actor span {
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--secondary);
 }
 
 .note {
-  margin-top: 8px;
-  font-size: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 8px 12px;
-  border-radius: 8px;
-  border-left: 3px solid rgba(255, 255, 255, 0.2);
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--text-main);
+  background: rgba(99, 102, 241, 0.05);
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--primary);
+  line-height: 1.5;
 }
 
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
-  }
-  70% {
-    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  }
+@keyframes pulseEffect {
+  0% { box-shadow: 0 0 0 0 var(--primary-glow); }
+  70% { box-shadow: 0 0 0 12px rgba(99, 102, 241, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
 }
 
 .pulse {
-  width: 16px;
-  height: 16px;
-  animation: pulse 2s infinite;
-  border: 2px solid #fff;
+  width: 18px;
+  height: 18px;
+  animation: pulseEffect 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  background-color: var(--accent);
+  border-color: var(--bg-glass);
 }
